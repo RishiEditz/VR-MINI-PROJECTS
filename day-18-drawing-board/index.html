@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Drawing Board</title>
+  <meta name="description" content="A drawing board with a brush, a rainbow brush, an eraser, kaleidoscope mirror modes, undo and redo, and save as PNG. Plain HTML, CSS and JavaScript.">
+  <meta name="theme-color" content="#0c1033">
+  <meta property="og:title" content="Drawing Board">
+  <meta property="og:description" content="Draw with a brush, a rainbow brush or a kaleidoscope mirror. Undo, redo and save your art as a PNG.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c1033'/%3E%3Cpath d='M12 46c8-4 10-22 18-22s6 20 14 20 6-14 10-18' fill='none' stroke='%23ff5fa2' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='14' r='5' fill='%23ffd23f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span class="blob blob--a"></span><span class="blob blob--b"></span></div>
+
+  <main class="app">
+    <header class="head">
+      <div class="head__titles">
+        <p class="eyebrow">Mini Projects &middot; Day 18</p>
+        <h1>Drawing Board</h1>
+      </div>
+      <div class="head__tools">
+        <button class="icon-btn" id="theme" type="button" aria-label="Switch theme" title="Theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="stage" id="stage">
+      <div class="paper" id="paper">
+        <canvas id="board" width="1200" height="1200" role="img" aria-label="Drawing canvas. Draw with a mouse, a finger or a pen."></canvas>
+        <svg class="guides" id="guides" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <line class="g g--v" x1="50" y1="0" x2="50" y2="100"/>
+          <line class="g g--h" x1="0" y1="50" x2="100" y2="50"/>
+          <line class="g g--d1" x1="0" y1="0" x2="100" y2="100"/>
+          <line class="g g--d2" x1="100" y1="0" x2="0" y2="100"/>
+        </svg>
+        <p class="empty" id="empty">Draw anywhere</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Tools">
+      <div class="group">
+        <span class="group__label">Brush</span>
+        <div class="seg" id="toolSeg" role="group" aria-label="Tool">
+          <button type="button" data-tool="brush" aria-pressed="true">Brush</button>
+          <button type="button" data-tool="rainbow" aria-pressed="false">Rainbow</button>
+          <button type="button" data-tool="eraser" aria-pressed="false">Eraser</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <span class="group__label">Mirror</span>
+        <div class="seg" id="mirrorSeg" role="group" aria-label="Mirror mode">
+          <button type="button" data-mirror="off" aria-pressed="true">Off</button>
+          <button type="button" data-mirror="mirror" aria-pressed="false">Mirror</button>
+          <button type="button" data-mirror="four" aria-pressed="false">4-way</button>
+          <button type="button" data-mirror="eight" aria-pressed="false">8-way</button>
+        </div>
+      </div>
+
+      <div class="group group--size">
+        <label class="group__label" for="size">Size <output id="sizeOut">10</output></label>
+        <div class="size-row">
+          <input id="size" type="range" min="2" max="80" value="10" step="1">
+          <span class="dot-prev" aria-hidden="true"><span id="dotPrev"></span></span>
+        </div>
+      </div>
+
+      <div class="group">
+        <span class="group__label">Color</span>
+        <div class="swatches" id="swatches" role="group" aria-label="Colors"></div>
+      </div>
+
+      <div class="group">
+        <span class="group__label">Paper</span>
+        <div class="seg" id="paperSeg" role="group" aria-label="Paper">
+          <button type="button" data-paper="night" aria-pressed="true">Night</button>
+          <button type="button" data-paper="white" aria-pressed="false">White</button>
+          <button type="button" data-paper="cream" aria-pressed="false">Cream</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="undo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Undo
+        </button>
+        <button type="button" class="btn" id="redo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Redo
+        </button>
+        <button type="button" class="btn" id="clear">Clear</button>
+        <button type="button" class="btn btn--primary" id="save">Save PNG</button>
+      </div>
+
+      <p class="hint">Keys: B brush, R rainbow, E eraser, M mirror, [ and ] size, Ctrl+Z undo, Ctrl+Shift+Z redo. Your drawing is saved in this browser.</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -23,3 +23,4 @@ A series called "Exploring Mini Projects": one small web app per day, each in it
 | 15 | [Pomodoro focus timer](day-15-pomodoro-timer/) | Done |
 | 16 | [Color palette generator](day-16-color-palette-generator/) | Done |
 | 17 | [Snake game](day-17-snake-game/) | Done |
+| 18 | [Drawing board](day-18-drawing-board/) | Done |
