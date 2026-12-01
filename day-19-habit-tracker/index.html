@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Habit Tracker</title>
+  <meta name="description" content="A habit tracker with a seven day grid, streak counters, a weekly progress ring and saved history. Plain HTML, CSS and JavaScript.">
+  <meta name="theme-color" content="#1c0a22">
+  <meta property="og:title" content="Habit Tracker">
+  <meta property="og:description" content="Add habits, tick off each day, grow your streaks and watch the weekly ring fill up.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231c0a22'/%3E%3Cpath d='M33 8c2 10 14 14 14 28a15 15 0 0 1-30 0c0-8 5-12 8-17 1 5 3 7 6 8-1-7 0-14 2-19z' fill='%23ff7a3d'/%3E%3Cpath d='M32 30c1 6 8 8 8 15a8 8 0 0 1-16 0c0-5 4-7 5-11 1 2 2 3 3 3z' fill='%23ffd166'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span class="blob blob--a"></span><span class="blob blob--b"></span></div>
+
+  <main class="app">
+    <header class="head">
+      <div class="head__titles">
+        <p class="eyebrow">Mini Projects &middot; Day 19</p>
+        <h1>Habit Tracker</h1>
+      </div>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch theme" title="Theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+      </button>
+    </header>
+
+    <section class="side">
+      <div class="card summary" aria-label="Progress">
+        <div class="ring" id="ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring__track" cx="60" cy="60" r="50"/>
+            <circle class="ring__bar" id="ringBar" cx="60" cy="60" r="50" pathLength="100"/>
+          </svg>
+          <div class="ring__label"><strong id="pct">0%</strong><span>done</span></div>
+        </div>
+        <div class="summary__text">
+          <p class="summary__title" id="rangeLabel">Last 7 days</p>
+          <p class="summary__sub" id="tickCount">0 of 0 ticks</p>
+          <div class="nav">
+            <button class="icon-btn" id="prev" type="button" aria-label="Earlier 7 days" title="Earlier">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button class="chip-btn" id="today" type="button">Today</button>
+            <button class="icon-btn" id="next" type="button" aria-label="Later 7 days" title="Later">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <form class="card add" id="addForm" autocomplete="off">
+        <label class="add__label" for="name">New habit</label>
+        <div class="add__row">
+          <input id="name" name="name" type="text" maxlength="30" placeholder="Drink water, read, walk..." required>
+          <button class="primary" type="submit">Add</button>
+        </div>
+        <fieldset class="emojis" id="emojis">
+          <legend class="sr">Pick an emoji</legend>
+        </fieldset>
+        <p class="hint" id="hint" role="status"></p>
+      </form>
+    </section>
+
+    <section class="list" aria-label="Your habits">
+      <ul class="habits" id="habits"></ul>
+      <div class="empty card" id="empty" hidden>
+        <p class="empty__title">No habits yet</p>
+        <p class="empty__sub">Add your first one, or try a quick start:</p>
+        <div class="starters" id="starters"></div>
+      </div>
+    </section>
+  </main>
+
+  <p class="sr" id="live" aria-live="polite"></p>
+  <script src="script.js"></script>
+</body>
+</html>
