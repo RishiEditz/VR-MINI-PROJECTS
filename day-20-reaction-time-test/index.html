@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reaction Time Test</title>
+  <meta name="description" content="A five round reaction time test. Wait for green, tap as fast as you can, and see your average, best time and history. Plain HTML, CSS and JavaScript.">
+  <meta name="theme-color" content="#0b1030">
+  <meta property="og:title" content="Reaction Time Test">
+  <meta property="og:description" content="How fast are your reflexes? Wait for green, tap, and beat your best time.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1030'/%3E%3Cpath d='M36 6 14 36h14l-4 22 26-34H34z' fill='%23ffd166'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span class="blob blob--a"></span><span class="blob blob--b"></span></div>
+
+  <main class="app">
+    <header class="head">
+      <div class="head__titles">
+        <p class="eyebrow">Mini Projects &middot; Day 20</p>
+        <h1>Reaction Time Test</h1>
+      </div>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch theme" title="Theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+      </button>
+    </header>
+
+    <section class="play">
+      <div class="rounds" id="rounds" aria-label="Rounds"></div>
+      <button class="stage is-idle" id="stage" type="button" aria-live="polite">
+        <span class="stage__icon" id="icon" aria-hidden="true">&#9889;</span>
+        <span class="stage__big" id="big">Tap to start</span>
+        <span class="stage__small" id="small">5 rounds. Tap when the screen turns green.</span>
+      </button>
+      <p class="keys">Tip: Space or Enter works too</p>
+    </section>
+
+    <section class="side">
+      <div class="card stats" aria-label="Your stats">
+        <div class="stat"><span>Average</span><strong id="avg">--</strong></div>
+        <div class="stat"><span>Best ever</span><strong id="best">--</strong></div>
+        <div class="stat"><span>Runs</span><strong id="runs">0</strong></div>
+      </div>
+
+      <div class="card verdict" id="verdict" hidden>
+        <p class="verdict__label">Your result</p>
+        <p class="verdict__grade" id="grade"></p>
+        <p class="verdict__text" id="gradeText"></p>
+      </div>
+
+      <div class="card history" aria-label="History">
+        <div class="history__top">
+          <p class="history__title">Last runs</p>
+          <button class="chip-btn" id="clear" type="button">Clear</button>
+        </div>
+        <svg class="spark" id="spark" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <ul class="log" id="log"></ul>
+        <p class="log__empty" id="logEmpty">No runs yet. Finish five rounds to see your history.</p>
+      </div>
+    </section>
+  </main>
+
+  <p class="sr" id="live" aria-live="polite"></p>
+  <script src="script.js"></script>
+</body>
+</html>

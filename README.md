@@ -25,3 +25,4 @@ A series called "Exploring Mini Projects": one small web app per day, each in it
 | 17 | [Snake game](day-17-snake-game/) | Done |
 | 18 | [Drawing board](day-18-drawing-board/) | Done |
 | 19 | [Habit tracker](day-19-habit-tracker/) | Done |
+| 20 | [Reaction time test](day-20-reaction-time-test/) | Done |
