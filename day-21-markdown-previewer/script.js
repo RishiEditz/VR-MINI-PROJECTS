@@ -182,11 +182,13 @@
     const ls = v.lastIndexOf('\n', a - 1) + 1;
     let le = v.indexOf('\n', b);
     if (le < 0) le = v.length;
-    const chunk = v.slice(ls, le) || ph;
+    const empty = v.slice(ls, le) === '';
+    const chunk = empty ? ph : v.slice(ls, le);
     const lines = chunk.split('\n');
-    const allOn = lines.every((l) => l.startsWith(prefix));
-    const next = lines.map((l, i) => (allOn ? l.slice(prefix.length) : prefix + l)).join('\n');
-    replace(ls, le, next, ls, ls + next.length);
+    const allOn = !empty && lines.every((l) => l.startsWith(prefix));
+    const next = lines.map((l) => (allOn ? l.slice(prefix.length) : prefix + l)).join('\n');
+    if (empty) replace(ls, le, next, ls + prefix.length, ls + next.length);
+    else replace(ls, le, next, ls, ls + next.length);
   }
 
   function headingCycle() {

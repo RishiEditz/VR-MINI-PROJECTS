@@ -93,11 +93,11 @@ button:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent);
   -webkit-backdrop-filter: blur(10px);
 }
 
-.toolbar { display: flex; gap: 8px; overflow-x: auto; padding: 2px 1px 6px; scrollbar-width: thin; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 1px 4px; }
 .tool {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
   min-width: 44px; min-height: 44px;
-  padding: 0 14px;
+  padding: 0 12px;
   border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--panel);
@@ -110,7 +110,8 @@ button:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent);
 .tool:active { transform: scale(0.95); background: var(--accent); color: var(--accent-ink); }
 
 .panes { display: grid; gap: clamp(10px, 1.8vw, 18px); grid-template-columns: minmax(0, 1fr); }
-.pane { display: flex; flex-direction: column; min-width: 0; padding: clamp(12px, 2vw, 18px); height: clamp(210px, 31dvh, 420px); }
+.pane { display: flex; flex-direction: column; min-width: 0; padding: clamp(12px, 2vw, 18px); height: clamp(170px, 23dvh, 420px); }
+.pane:last-child { height: clamp(230px, 31dvh, 480px); }
 .pane__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .pane__title { margin: 0; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .saved, .live { font-size: 0.8rem; color: var(--muted); }
@@ -193,7 +194,8 @@ button:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent);
 
 @media (min-width: 760px) {
   .panes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pane { height: clamp(380px, 56dvh, 700px); }
+  .pane, .pane:last-child { height: clamp(380px, 56dvh, 700px); }
+  .tool { flex: 0 0 auto; }
   .bar { grid-template-columns: 1fr auto; }
 }
 
