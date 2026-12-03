@@ -26,3 +26,4 @@ A series called "Exploring Mini Projects": one small web app per day, each in it
 | 18 | [Drawing board](day-18-drawing-board/) | Done |
 | 19 | [Habit tracker](day-19-habit-tracker/) | Done |
 | 20 | [Reaction time test](day-20-reaction-time-test/) | Done |
+| 21 | [Markdown previewer](day-21-markdown-previewer/) | Done |

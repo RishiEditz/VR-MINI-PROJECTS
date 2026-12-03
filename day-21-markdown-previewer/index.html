@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Markdown Previewer</title>
+  <meta name="description" content="A live Markdown previewer. Write on one side, see the formatted result on the other, with a toolbar, word count and autosave. Plain HTML, CSS and JavaScript.">
+  <meta name="theme-color" content="#071433">
+  <meta property="og:title" content="Markdown Previewer">
+  <meta property="og:description" content="Type Markdown and watch it turn into a formatted page, live.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071433'/%3E%3Cpath d='M12 44V20h6l8 10 8-10h6v24h-6V30l-8 10-8-10v14z' fill='%2340d9ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span class="blob blob--a"></span><span class="blob blob--b"></span></div>
+
+  <main class="app">
+    <header class="head">
+      <div class="head__titles">
+        <p class="eyebrow">Mini Projects &middot; Day 21</p>
+        <h1>Markdown Previewer</h1>
+      </div>
+      <div class="head__actions">
+        <button class="icon-btn" id="theme" type="button" aria-label="Switch theme" title="Theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="toolbar" role="toolbar" aria-label="Formatting">
+      <button type="button" class="tool" data-act="h" aria-label="Heading" title="Heading"><b>H</b></button>
+      <button type="button" class="tool" data-act="bold" aria-label="Bold (Ctrl+B)" title="Bold (Ctrl+B)"><b>B</b></button>
+      <button type="button" class="tool" data-act="italic" aria-label="Italic (Ctrl+I)" title="Italic (Ctrl+I)"><i>I</i></button>
+      <button type="button" class="tool" data-act="strike" aria-label="Strikethrough" title="Strikethrough"><s>S</s></button>
+      <button type="button" class="tool" data-act="code" aria-label="Code" title="Code">&lt;/&gt;</button>
+      <button type="button" class="tool" data-act="link" aria-label="Link" title="Link">Link</button>
+      <button type="button" class="tool" data-act="ul" aria-label="Bullet list" title="Bullet list">&bull; List</button>
+      <button type="button" class="tool" data-act="task" aria-label="Checklist" title="Checklist">To-do</button>
+      <button type="button" class="tool" data-act="quote" aria-label="Quote" title="Quote">&ldquo; &rdquo;</button>
+    </div>
+
+    <section class="panes">
+      <div class="pane card">
+        <div class="pane__top">
+          <h2 class="pane__title">Write</h2>
+          <span class="saved" id="saved">Saved</span>
+        </div>
+        <textarea id="src" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Markdown text" placeholder="Write some Markdown here..."></textarea>
+      </div>
+
+      <div class="pane card">
+        <div class="pane__top">
+          <h2 class="pane__title">Preview</h2>
+          <span class="live" aria-hidden="true">Live</span>
+        </div>
+        <article id="out" class="preview" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section class="bar card">
+      <div class="stats" aria-label="Document stats">
+        <div class="stat"><strong id="words">0</strong><span>words</span></div>
+        <div class="stat"><strong id="chars">0</strong><span>characters</span></div>
+        <div class="stat"><strong id="read">0</strong><span>min read</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="copy" type="button">Copy HTML</button>
+        <button class="btn" id="dl" type="button">Download .md</button>
+        <button class="btn btn--ghost" id="reset" type="button">Reset</button>
+      </div>
+    </section>
+  </main>
+
+  <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+  <script src="script.js"></script>
+</body>
+</html>
