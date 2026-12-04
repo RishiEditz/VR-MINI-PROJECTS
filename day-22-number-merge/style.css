@@ -64,7 +64,7 @@ h1 { margin: 0; font-size: clamp(1.6rem, 6vw, 2.4rem); line-height: 1.05; }
 .hint { margin: 0; color: var(--muted); font-size: 0.95rem; }
 .hint b { color: var(--accent); }
 
-.stage { display: flex; justify-content: center; }
+.stage { display: flex; justify-content: center; align-items: center; flex: 1 1 auto; }
 .board {
   --size: min(100%, var(--cap, 560px), calc(100dvh - 330px));
   position: relative;
