@@ -27,3 +27,4 @@ A series called "Exploring Mini Projects": one small web app per day, each in it
 | 19 | [Habit tracker](day-19-habit-tracker/) | Done |
 | 20 | [Reaction time test](day-20-reaction-time-test/) | Done |
 | 21 | [Markdown previewer](day-21-markdown-previewer/) | Done |
+| 22 | [Number merge puzzle](day-22-number-merge/) | Done |
