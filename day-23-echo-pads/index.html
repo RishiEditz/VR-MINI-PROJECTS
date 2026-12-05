@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Echo Pads</title>
+  <meta name="description" content="A pattern memory game. Watch the glowing pads, then repeat the pattern. Every round adds one more step. Plain HTML, CSS and JavaScript.">
+  <meta name="theme-color" content="#14062e">
+  <meta property="og:title" content="Echo Pads">
+  <meta property="og:description" content="Watch the pads light up, then repeat the pattern from memory.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314062e'/%3E%3Crect x='10' y='10' width='20' height='20' rx='6' fill='%2338e8c6'/%3E%3Crect x='34' y='10' width='20' height='20' rx='6' fill='%23ffd23f'/%3E%3Crect x='10' y='34' width='20' height='20' rx='6' fill='%23ff5f6d'/%3E%3Crect x='34' y='34' width='20' height='20' rx='6' fill='%235b8cff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span class="blob blob--a"></span><span class="blob blob--b"></span></div>
+
+  <main class="app">
+    <header class="head">
+      <div class="head__titles">
+        <p class="eyebrow">Mini Projects &middot; Day 23</p>
+        <h1>Echo Pads</h1>
+      </div>
+      <div class="scores" aria-live="polite">
+        <div class="score"><span>Round</span><b id="round">0</b></div>
+        <div class="score"><span>Best</span><b id="best">0</b></div>
+      </div>
+    </header>
+
+    <p class="status" id="status" role="status" aria-live="polite">Press start, then watch the pads.</p>
+
+    <section class="stage">
+      <div class="board" id="board" aria-label="Four glowing pads">
+        <div class="pads">
+          <button type="button" class="padk p0" data-i="0" aria-label="Aqua pad, key Q"><span>Q</span></button>
+          <button type="button" class="padk p1" data-i="1" aria-label="Gold pad, key W"><span>W</span></button>
+          <button type="button" class="padk p2" data-i="2" aria-label="Coral pad, key A"><span>A</span></button>
+          <button type="button" class="padk p3" data-i="3" aria-label="Blue pad, key S"><span>S</span></button>
+        </div>
+        <button type="button" class="hub" id="hub" aria-label="Start game"><b id="hub-big">Start</b><small id="hub-small">tap to play</small></button>
+        <div class="overlay" id="overlay" hidden>
+          <div class="overlay__card" role="dialog" aria-live="assertive">
+            <h2 id="ov-title">Game over</h2>
+            <p id="ov-text">You reached round 0.</p>
+            <button type="button" class="btn btn--main" id="ov-main">Play again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="seg" role="radiogroup" aria-label="Speed">
+        <button type="button" role="radio" class="seg__btn" data-speed="chill" aria-checked="false">Chill</button>
+        <button type="button" role="radio" class="seg__btn" data-speed="normal" aria-checked="true">Normal</button>
+        <button type="button" role="radio" class="seg__btn" data-speed="turbo" aria-checked="false">Turbo</button>
+      </div>
+      <button type="button" class="btn" id="sound" aria-pressed="true">Sound on</button>
+    </div>
+
+    <p class="foot">Tap the pads or press Q W A S. Your best round and settings are saved in this browser.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
