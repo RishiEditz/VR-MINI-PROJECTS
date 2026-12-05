@@ -249,6 +249,15 @@
     state,
     newGame,
     press,
+    startWith(list) {
+      state.token += 1;
+      state.seq = list.slice();
+      state.round = state.seq.length;
+      state.pos = 0;
+      overlay.hidden = true;
+      showScores();
+      playback(state.token);
+    },
     force(list) { state.forced = list.slice(); },
     stepTimes,
   };
