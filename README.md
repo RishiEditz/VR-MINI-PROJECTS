@@ -29,3 +29,4 @@ A series called "Exploring Mini Projects": one small web app per day, each in it
 | 21 | [Markdown previewer](day-21-markdown-previewer/) | Done |
 | 22 | [Number merge puzzle](day-22-number-merge/) | Done |
 | 23 | [Echo Pads memory game](day-23-echo-pads/) | Done |
+| 24 | [Hangman](day-24-hangman/) | Done |

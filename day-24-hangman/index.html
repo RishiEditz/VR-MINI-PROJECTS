@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hangman</title>
+  <meta name="description" content="A word guessing game. Guess the hidden word one letter at a time before the hangman is complete. Plain HTML, CSS and JavaScript.">
+  <meta name="theme-color" content="#0d1b2a">
+  <meta property="og:title" content="Hangman">
+  <meta property="og:description" content="Guess the hidden word one letter at a time before the hangman is complete.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1b2a'/%3E%3Cpath d='M16 52V12h26' stroke='%23ffd166' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='22' r='6' stroke='%232ec4b6' stroke-width='4' fill='none'/%3E%3Cpath d='M42 28v14' stroke='%23ff7b54' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span class="blob blob--a"></span><span class="blob blob--b"></span></div>
+
+  <main class="app">
+    <header class="head">
+      <div class="head__titles">
+        <p class="eyebrow">Mini Projects &middot; Day 24</p>
+        <h1>Hangman</h1>
+      </div>
+      <div class="scores" aria-live="polite">
+        <div class="score"><span>Won</span><b id="won">0</b></div>
+        <div class="score"><span>Streak</span><b id="streak">0</b></div>
+      </div>
+    </header>
+
+    <p class="status" id="status" role="status" aria-live="polite">Pick a category and start guessing.</p>
+
+    <section class="stage">
+      <div class="card">
+        <div class="gallows" aria-hidden="true">
+          <svg viewBox="0 0 200 200" class="gallows__svg">
+            <path class="g-base" d="M20 186 H120 M40 186 V18 H128 V34" />
+            <path class="g-part" data-part="0" d="M128 34 m-16 0 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0" />
+            <path class="g-part" data-part="1" d="M128 50 V118" />
+            <path class="g-part" data-part="2" d="M128 66 L104 92" />
+            <path class="g-part" data-part="3" d="M128 66 L152 92" />
+            <path class="g-part" data-part="4" d="M128 118 L108 152" />
+            <path class="g-part" data-part="5" d="M128 118 L148 152" />
+          </svg>
+        </div>
+        <div class="word" id="word" aria-label="Hidden word"></div>
+        <p class="hint" id="hint">Hint: animal</p>
+        <div class="lives" aria-label="Wrong guesses left"><span>Wrong guesses left</span><b id="lives">6</b></div>
+      </div>
+    </section>
+
+    <div class="seg" role="radiogroup" aria-label="Category">
+      <button type="button" role="radio" class="seg__btn" data-cat="animals" aria-checked="true">Animals</button>
+      <button type="button" role="radio" class="seg__btn" data-cat="code" aria-checked="false">Code</button>
+      <button type="button" role="radio" class="seg__btn" data-cat="space" aria-checked="false">Space</button>
+    </div>
+
+    <div class="keys" id="keys" aria-label="Letters"></div>
+
+    <div class="controls">
+      <button type="button" class="btn btn--main" id="new">New word</button>
+      <button type="button" class="btn" id="reset">Reset score</button>
+    </div>
+
+    <div class="overlay" id="overlay" hidden>
+      <div class="overlay__card" role="dialog" aria-live="assertive">
+        <h2 id="ov-title">You got it</h2>
+        <p id="ov-text">The word was CAT.</p>
+        <button type="button" class="btn btn--main" id="ov-main">Next word</button>
+      </div>
+    </div>
+
+    <p class="foot">Type a letter on your keyboard or tap the keys. Your score and streak are saved in this browser.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
