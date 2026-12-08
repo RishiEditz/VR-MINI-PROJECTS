@@ -31,3 +31,4 @@ A series called "Exploring Mini Projects": one small web app per day, each in it
 | 23 | [Echo Pads memory game](day-23-echo-pads/) | Done |
 | 24 | [Hangman](day-24-hangman/) | Done |
 | 25 | [Minesweeper](day-25-minesweeper/) | Done |
+| 26 | [Sliding puzzle](day-26-sliding-puzzle/) | Done |

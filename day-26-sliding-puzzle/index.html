@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sliding Puzzle</title>
+  <meta name="description" content="Slide the numbered tiles back into order. Three sizes, a move counter, a timer and saved best scores. Plain HTML, CSS and JavaScript.">
+  <meta name="theme-color" content="#1a0b2e">
+  <meta property="og:title" content="Sliding Puzzle">
+  <meta property="og:description" content="Slide the numbered tiles back into order. Three sizes, a move counter, a timer and saved best scores.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a0b2e'/%3E%3Crect x='10' y='10' width='20' height='20' rx='5' fill='%23ffb454'/%3E%3Crect x='34' y='10' width='20' height='20' rx='5' fill='%23ff6fb5'/%3E%3Crect x='10' y='34' width='20' height='20' rx='5' fill='%237c4aa8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span class="blob blob--a"></span><span class="blob blob--b"></span></div>
+
+  <main class="app">
+    <header class="head">
+      <div class="head__titles">
+        <p class="eyebrow">Mini Projects &middot; Day 26</p>
+        <h1>Sliding Puzzle</h1>
+      </div>
+      <div class="scores" aria-live="polite">
+        <div class="score"><span>Moves</span><b id="moves">0</b></div>
+        <div class="score"><span>Time</span><b id="time">0</b></div>
+      </div>
+    </header>
+
+    <p class="status" id="status" role="status" aria-live="polite">Slide the tiles into order.</p>
+
+    <div class="seg" role="radiogroup" aria-label="Board size">
+      <button type="button" role="radio" class="seg__btn" data-size="3" aria-checked="false">3 &times; 3</button>
+      <button type="button" role="radio" class="seg__btn" data-size="4" aria-checked="true">4 &times; 4</button>
+      <button type="button" role="radio" class="seg__btn" data-size="5" aria-checked="false">5 &times; 5</button>
+    </div>
+
+    <section class="stage">
+      <div class="board" id="board" role="group" aria-label="Puzzle board"></div>
+    </section>
+
+    <div class="tools">
+      <button type="button" class="btn btn--main" id="shuffle">Shuffle</button>
+    </div>
+
+    <p class="best" id="best">Best: none yet</p>
+    <p class="foot">Tap a tile next to the gap to slide it. Tap further along the row or column to slide several at once. Arrow keys work too. Your best scores are saved in this browser.</p>
+
+    <div class="overlay" id="overlay" hidden>
+      <div class="overlay__card" role="dialog" aria-live="assertive">
+        <h2 id="ov-title">Solved!</h2>
+        <p id="ov-text">Nice work.</p>
+        <button type="button" class="btn btn--main" id="ov-main">Play again</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
