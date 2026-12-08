@@ -33,7 +33,7 @@
 
   function fmt(s) {
     var m = Math.floor(s / 60), r = s % 60;
-    return m ? m + ':' + (r < 10 ? '0' : '') + r : String(r);
+    return m + ':' + (r < 10 ? '0' : '') + r;
   }
 
   function solvedGrid(n) {
