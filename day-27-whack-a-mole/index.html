@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Whack-a-Mole</title>
+  <meta name="description" content="Whack the moles before they hide. Three speeds, golden bonus moles, combo streaks and a saved best score. Plain HTML, CSS and JavaScript.">
+  <meta name="theme-color" content="#1a0b2e">
+  <meta property="og:title" content="Whack-a-Mole">
+  <meta property="og:description" content="Whack the moles before they hide. Three speeds, golden bonus moles, combo streaks and a saved best score.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a0b2e'/%3E%3Ccircle cx='32' cy='36' r='18' fill='%237c4aa8'/%3E%3Ccircle cx='25' cy='31' r='3' fill='%23fff'/%3E%3Ccircle cx='39' cy='31' r='3' fill='%23fff'/%3E%3Ccircle cx='32' cy='39' r='5' fill='%23ff6fb5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span class="blob blob--a"></span><span class="blob blob--b"></span></div>
+
+  <main class="app">
+    <header class="head">
+      <div class="head__titles">
+        <p class="eyebrow">Mini Projects &middot; Day 27</p>
+        <h1>Whack-a-Mole</h1>
+      </div>
+      <div class="scores" aria-live="off">
+        <div class="score"><span>Score</span><b id="score">0</b></div>
+        <div class="score"><span>Time</span><b id="time">30</b></div>
+      </div>
+    </header>
+
+    <p class="status" id="status" role="status" aria-live="polite">Pick a speed, then press Start.</p>
+
+    <div class="seg" role="radiogroup" aria-label="Speed">
+      <button type="button" role="radio" class="seg__btn" data-level="easy" aria-checked="false">Easy</button>
+      <button type="button" role="radio" class="seg__btn" data-level="normal" aria-checked="true">Normal</button>
+      <button type="button" role="radio" class="seg__btn" data-level="hard" aria-checked="false">Hard</button>
+    </div>
+
+    <section class="stage">
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      <div class="field" id="field" role="group" aria-label="Mole holes"></div>
+    </section>
+
+    <div class="tools">
+      <button type="button" class="btn btn--main" id="start">Start</button>
+    </div>
+
+    <p class="best" id="best">Best: none yet</p>
+    <p class="foot">Tap or click a mole to whack it. Golden moles are worth three. Quick hits build a combo. Keys 1 to 9 hit the holes in reading order. Your best scores are saved in this browser.</p>
+
+    <div class="overlay" id="overlay" hidden>
+      <div class="overlay__card" role="dialog" aria-live="assertive">
+        <h2 id="ov-title">Time!</h2>
+        <p id="ov-text">Nice work.</p>
+        <button type="button" class="btn btn--main" id="ov-main">Play again</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
