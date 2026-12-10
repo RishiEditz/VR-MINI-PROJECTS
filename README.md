@@ -33,3 +33,4 @@ A series called "Exploring Mini Projects": one small web app per day, each in it
 | 25 | [Minesweeper](day-25-minesweeper/) | Done |
 | 26 | [Sliding puzzle](day-26-sliding-puzzle/) | Done |
 | 27 | [Whack-a-mole](day-27-whack-a-mole/) | Done |
+| 28 | [Lights out](day-28-lights-out/) | Done |
